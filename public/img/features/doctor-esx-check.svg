@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" font-family="'Chakra Petch', 'Segoe UI', system-ui, -apple-system, Arial, sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#08090c"/>
+      <stop offset="1" stop-color="#0e131c"/>
+    </linearGradient>
+    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M48 0H0V48" fill="none" stroke="#4a5cff" stroke-opacity="0.05" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="560" fill="url(#bg)"/>
+  <rect width="1200" height="560" fill="url(#grid)"/>
+  <g stroke="#4a5cff" stroke-width="3" fill="none">
+    <path d="M28 56 V28 H56"/>
+    <path d="M1172 504 V532 H1144"/>
+  </g>
+  <text x="60" y="58" fill="#e7ecf5" font-size="24" font-weight="700" letter-spacing="4">/LACORE DOCTOR — <tspan fill="#6c8cff">ESX TABLE CHECK</tspan></text>
+  <text x="60" y="86" fill="#9fb0ff" font-size="15">es_extended.sql alone creates no name, birth date or phone columns. The check reads the layout and says what is missing.</text>
+
+  <!-- Console frame -->
+  <rect x="60" y="110" width="1080" height="300" rx="8" fill="#05070b" stroke="#2c3650" stroke-width="2"/>
+  <circle cx="84" cy="130" r="5" fill="#2c3650"/><circle cx="102" cy="130" r="5" fill="#2c3650"/><circle cx="120" cy="130" r="5" fill="#2c3650"/>
+  <text x="140" y="135" fill="#5b6785" font-size="13">server console</text>
+
+  <g font-family="'Cascadia Mono', Consolas, 'Courier New', monospace" font-size="15">
+    <text x="84" y="172" fill="#6fd3ff">════════════════ LACORE Diagnostics ════════════════</text>
+    <text x="84" y="200" fill="#5b6785">  …</text>
+    <text x="84" y="228"><tspan fill="#4ed37a">[✓]</tspan><tspan fill="#e7ecf5" dx="10">Framework bridge</tspan><tspan fill="#9fb0ff" dx="40">esx</tspan></text>
+    <text x="84" y="260"><tspan fill="#ffc24a">[!]</tspan><tspan fill="#e7ecf5" dx="10">ESX identity</tspan><tspan fill="#9fb0ff" dx="76">`users` lacks firstname, lastname, dateofbirth, sex, height —</tspan></text>
+    <text x="400" y="282" fill="#9fb0ff">install esx_identity and run its SQL; until then characters have no name</text>
+    <text x="84" y="314"><tspan fill="#c3cbe0">[·]</tspan><tspan fill="#e7ecf5" dx="10">ESX phone</tspan><tspan fill="#9fb0ff" dx="103">`users` has no phone_number column (comes from legacy.sql or a phone</tspan></text>
+    <text x="400" y="336" fill="#9fb0ff">script) — phone numbers are not imported</text>
+    <text x="84" y="368"><tspan fill="#c3cbe0">[·]</tspan><tspan fill="#e7ecf5" dx="10">ESX licences</tspan><tspan fill="#9fb0ff" dx="76">no user_licenses table — licences are not imported</tspan></text>
+  </g>
+
+  <!-- Legend: which SQL creates what -->
+  <g font-size="14">
+    <rect x="60" y="432" width="340" height="80" rx="6" fill="#0b1020" stroke="#2c3650"/>
+    <text x="80" y="458" fill="#e7ecf5" font-weight="700">es_extended.sql</text>
+    <text x="80" y="482" fill="#9fb0ff">users: identifier, accounts, job, …</text>
+    <text x="80" y="502" fill="#5b6785">no identity, no phone_number</text>
+
+    <rect x="430" y="432" width="340" height="80" rx="6" fill="#0b1020" stroke="#4a5cff"/>
+    <text x="450" y="458" fill="#e7ecf5" font-weight="700">+ esx_identity SQL</text>
+    <text x="450" y="482" fill="#9fb0ff">firstname, lastname, dateofbirth,</text>
+    <text x="450" y="502" fill="#9fb0ff">sex, height</text>
+
+    <rect x="800" y="432" width="340" height="80" rx="6" fill="#0b1020" stroke="#6c8cff"/>
+    <text x="820" y="458" fill="#e7ecf5" font-weight="700">legacy.sql (full bundle)</text>
+    <text x="820" y="482" fill="#9fb0ff">all of the above + phone_number,</text>
+    <text x="820" y="502" fill="#9fb0ff">owned_vehicles, user_licenses</text>
+  </g>
+</svg>

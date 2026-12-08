@@ -134,6 +134,30 @@ build makes no calls to it at all.
   `data/remote-config.json` and still override your `configs/` files. The console says so at
   start. Delete that file to go back to your local configs only.
 
+### ESX and lacore-mdt
+
+- **Fixed: `SCRIPT ERROR: bad argument #1 to 'for iterator' (table expected, got nil)` on
+  join with lacore-mdt.** The lacore-mdt build leaves out `configs/cfg-props-cl.lua` with
+  the prop spawner, but kept the client loop that reads its `indestructibleProps` list. Every
+  player got this error right after "Framework detected", on every framework. The only harm was
+  the red line in the console; the MDT worked. Every lacore-mdt build since 3.5.5 has it. The
+  loop now does nothing when the list is missing. **On an older build:** create
+  `configs/cfg-props-cl.lua` containing `indestructibleProps = {}` and restart the resource.
+- **Fixed: ESX characters were not imported when `users` has no `phone_number` column.**
+  LACORE read the name, birth date, sex, height, phone number and job in one query that named
+  every column, so one missing column meant no character at all. No ESX SQL file creates
+  `phone_number` except the full `legacy.sql`, so an install from es_extended + esx_identity
+  hit this. The import now reads the whole row, and a missing column just stays empty.
+- **`/lacore doctor` checks the ESX tables.** es_extended's own SQL creates none of the identity
+  columns (`firstname`, `lastname`, `dateofbirth`, `sex`, `height` come from **esx_identity**).
+  Without them characters have no name in LACORE, and the MDT name search and plate owner
+  lookups do not work. The report names the missing columns. It also says when esx_identity is
+  not started, and when `phone_number`, `owned_vehicles` or the licence table is missing.
+  Checked against esx_core 1.15.2 and 1.16.4 by reading their code and SQL files; covered by
+  `tests/esxschema.test.lua`. Neither fix has run on a live server yet.
+
+![The new ESX lines in /lacore doctor, and which ESX SQL file creates which column](/img/features/doctor-esx-check.svg)
+
 ### Developer API (1.3.0)
 
 - New exports: `MarkFinePaid(license, recordId)`, `GetCitizenLegal(license)`.

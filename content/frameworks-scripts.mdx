@@ -38,6 +38,22 @@ When a framework is detected, LACORE pulls **jobs and identity** from it:
 Map your framework jobs to agencies in `configs/cfg-bridge-sh.lua` — full API on the
 [Framework Bridge](/features/bridge) page.
 
+### ESX: the `users` columns LACORE needs
+
+On ESX, LACORE reads each character's name, birth date, sex, height, phone number and job from
+the `users` table. A missing column stays empty, but not every ESX install has the ones that
+matter:
+
+| Column(s) | Created by | Without it |
+| --- | --- | --- |
+| `job` | es_extended | — |
+| `firstname`, `lastname`, `dateofbirth`, `sex`, `height` | **esx_identity** (its SQL file), or the full `legacy.sql` | characters have no name in LACORE; MDT name search and plate owners don't work |
+| `phone_number` | only the full `legacy.sql`, or a phone script | no phone number on the person card |
+
+`/lacore doctor` checks this and prints the missing columns.
+
+![The ESX lines in /lacore doctor, and which ESX SQL file creates which column](/img/features/doctor-esx-check.svg)
+
 <Callout type="warning">
   **Load order:** `ensure` your framework **before** `lacore` in `server.cfg` (detection runs at
   startup). LACORE keeps no hard dependency, so it still boots standalone if none is present.

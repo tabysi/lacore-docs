@@ -22,6 +22,8 @@ to the page with the full context.
 | Stuck at **"Checking bans..."** | oxmysql isn't reachable or the connection string is wrong — check the console for oxmysql errors. |
 | Script errors on every spawn | An optional resource is half-installed. Since 3.4.5, `blip_info` and `bob74_ipl` are auto-detected and optional — make sure you run the current build. |
 | Player is **"out of the session"** | No RP name set yet — `/char`, fill it in, save. See [Civilian & Vehicles](/user-guide/civilian-vehicles). |
+| ESX characters have no name in LACORE | The `users` table lacks the esx_identity columns — `/lacore doctor` lists which. See [ESX: the `users` columns](/frameworks-scripts#esx-the-users-columns-lacore-needs). |
+| lacore-mdt: `bad argument #1 to 'for iterator' (table expected, got nil)` on join | Harmless, fixed in 4.2.0. On an older build create `configs/cfg-props-cl.lua` with `indestructibleProps = {}` and restart the resource. |
 | "Members only" rejection | The join whitelist is on and the player lacks the Discord **Member** role — see [Access control](/configuration/discord#access-control-whitelist--discord-onoff). |
 
 ## MDT / CAD
